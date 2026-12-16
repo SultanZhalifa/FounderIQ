@@ -5,4 +5,5 @@ ignoredBuiltDependencies:
   - sharp
   - unrs-resolver
 overrides:
-  minimatch: ^11.0.1
+  minimatch: ^11.0.8
+  'cross-spawn@^7': ^7.1.1
