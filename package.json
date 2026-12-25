@@ -23,7 +23,7 @@
   "dependencies": {
     "@ai-sdk/anthropic": "^3.0.136",
     "@ai-sdk/openai": "^3.0.135",
-    "@ai-sdk/react": "^3.0.322",
+    "@ai-sdk/react": "^4.0.201",
     "@base-ui/react": "^1.9.0",
     "@openrouter/ai-sdk-provider": "^2.10.0",
     "ai": "^6.0.319",
