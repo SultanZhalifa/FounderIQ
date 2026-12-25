@@ -1,8 +1,6 @@
 import { z } from "zod/v4";
 
-/* ------------------------------------------------------------------ */
 /*  Zod Schemas -- used by streamObject and for client-side guards    */
-/* ------------------------------------------------------------------ */
 
 export const validateResultSchema = z.object({
   score: z.number().min(0).max(100),

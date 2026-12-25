@@ -1,150 +1,65 @@
-# FounderIQ -- AI Co-Founder Platform
+# FounderIQ
 
-> Validate startup ideas, generate business models, craft investor pitches, and analyze markets -- powered by Claude AI.
+Describe a startup idea and get a score, a Business Model Canvas, an investor pitch and a market analysis. Built with Next.js and the Claude API.
 
-[![Next.js](https://img.shields.io/badge/Next.js-15-000?style=flat&logo=nextdotjs)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=flat&logo=typescript)](https://typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?style=flat&logo=tailwindcss)](https://tailwindcss.com/)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000?style=flat&logo=vercel)](https://vercel.com/)
+**Live:** [founderiq.vercel.app](https://founderiq.vercel.app)
 
----
+## What it does
 
-## Features
+- **Idea Validator** scores the idea from 0 to 100 and lists strengths, weaknesses and next steps.
+- **Business Canvas** fills in the nine boxes of a Business Model Canvas.
+- **Pitch Crafter** writes a tagline, a 30-second pitch and a longer investor version.
+- **Market Intel** estimates TAM, SAM and SOM, and names competitors.
+- **Full Report** runs all four on one idea.
+- **History** keeps every result in the browser (localStorage), so you can reopen, export or delete it.
 
-- **Idea Validator** -- Get a VC-grade score (0--100) with strengths, weaknesses, opportunities, and actionable next steps.
-- **Business Canvas** -- Auto-generate a full 9-box Business Model Canvas in seconds.
-- **Pitch Crafter** -- Craft a punchy tagline, 30-second elevator pitch, and full investor narrative.
-- **Market Intel** -- Understand your TAM/SAM/SOM, top competitors, and go-to-market strategy.
-- **Full Report** -- Run all four tools on a single idea at once for a complete startup brief.
-- **History** -- Every analysis is saved locally and can be reopened, re-run, exported, or deleted.
-- **Export & Share** -- Copy or download any result as Markdown, print / save as a clean PDF, or share a link that re-generates the analysis.
+Results stream in as they are generated. You can copy them as Markdown, print them to PDF, or share a link that runs the same idea again.
 
-All tools stream structured AI responses in real-time using the Vercel AI SDK.
+The numbers come from a language model, not from market data. Treat them as a starting point and check them before you use them.
 
----
+## Run it locally
 
-## Tech Stack
-
-| Layer       | Technology                          |
-| :---------- | :---------------------------------- |
-| Framework   | Next.js 15 (App Router)             |
-| Language    | TypeScript (strict mode)            |
-| Styling     | Tailwind CSS v4                     |
-| Components  | shadcn/ui                           |
-| Animation   | Framer Motion                       |
-| AI          | Vercel AI SDK + Anthropic Claude    |
-| State       | Zustand (persisted to localStorage) |
-| Validation  | Zod                                 |
-| Testing     | Vitest                              |
-| Package Mgr | pnpm                                |
-| Deployment  | Vercel                              |
-
----
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js 20+
-- pnpm 9+
-- Anthropic API Key -- [console.anthropic.com](https://console.anthropic.com)
-
-### Installation
+You need Node.js 20 or newer, pnpm 10 and an [Anthropic API key](https://console.anthropic.com).
 
 ```bash
-# Clone the repo
-git clone https://github.com/YOUR_USERNAME/founderiq.git
-cd founderiq
-
-# Install dependencies
+git clone https://github.com/SultanZhalifa/FounderIQ.git
+cd FounderIQ
 pnpm install
-
-# Copy environment variables
-cp .env.example .env.local
-
-# Add your Anthropic API key to .env.local
-# ANTHROPIC_API_KEY=sk-ant-...
-
-# Start development server
-pnpm dev
+cp .env.example .env.local   # then fill in ANTHROPIC_API_KEY
+pnpm dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to see the app.
+| Command | What it does |
+| :-- | :-- |
+| `pnpm build` | Production build, including the type check |
+| `pnpm lint` | ESLint |
+| `pnpm test` | Unit tests (Vitest) |
+| `pnpm format` | Prettier |
 
----
-
-## Project Structure
+## How it is put together
 
 ```
-founderiq/
-  app/
-    (dashboard)/          -- Dashboard layout with sidebar
-      validate/           -- Idea validation tool
-      canvas/             -- Business Model Canvas tool
-      pitch/              -- Pitch crafting tool
-      market/             -- Market analysis tool
-      report/             -- Full Report (all four tools at once)
-      history/            -- Saved analyses (list + [id] detail)
-    api/analyze/          -- Streaming AI endpoint (rate-limited)
-    robots.ts, sitemap.ts -- SEO
-    page.tsx              -- Landing page
-    layout.tsx            -- Root layout + metadata
-  components/
-    ui/                   -- shadcn/ui primitives
-    layout/               -- Sidebar, header, mobile nav
-    tools/                -- Result views, ResultActions, ResultView
-    shared/               -- Reusable components
-  hooks/                  -- useAnalyze, useReport, useIdeaFromUrl, useHydrated
-  store/                  -- Zustand store (persists full analysis records)
-  prompts/                -- AI system prompts
-  lib/                    -- export, share, rate-limit, format, utils, config
-  types/                  -- TypeScript type definitions
-  __tests__/              -- Vitest unit tests
+app/(dashboard)/    One page per tool, plus the full report and history
+app/api/analyze/    The only API route: checks the input, limits requests, streams the answer
+prompts/            System prompt for each tool
+lib/validations.ts  Zod schemas for requests and for the model's output
+lib/export.ts       Markdown export
+store/              Zustand store, saved to localStorage
+__tests__/          Tests for the export, the schemas and the rate limiter
 ```
 
----
+Next.js 16, TypeScript, Tailwind CSS v4, shadcn/ui, Vercel AI SDK, Zustand and Zod.
 
-## Scripts
+## Security notes
 
-```bash
-pnpm dev      # start the dev server
-pnpm build    # production build (type-checks the whole app)
-pnpm lint     # ESLint
-pnpm test     # run the Vitest unit suite
-pnpm format   # Prettier
-```
+- The API key stays on the server. The browser only talks to `/api/analyze`.
+- Ideas are limited to 4,000 characters and each client to 20 requests a minute.
+- The rate limit lives in memory, so on Vercel it counts per instance. A shared store such as Upstash Redis would make it global. Set a spending limit on the API key as well.
 
-Tests cover the Markdown export serializers, the Zod request/result schemas, and the
-API rate limiter (`__tests__/`).
+## Deploy
 
----
-
-## Deployment
-
-### Vercel (Recommended)
-
-1. Push to GitHub
-2. Import the repo on [vercel.com](https://vercel.com)
-3. Set `ANTHROPIC_API_KEY` in Environment Variables
-4. Deploy
-
-### Manual
-
-```bash
-pnpm build
-pnpm start
-```
-
----
-
-## Environment Variables
-
-| Variable            | Required | Description            |
-| :------------------ | :------- | :--------------------- |
-| `ANTHROPIC_API_KEY` | Yes      | Your Anthropic API key |
-
----
+Import the repo in Vercel and set `ANTHROPIC_API_KEY`.
 
 ## License
 
-MIT
+[MIT](LICENSE)

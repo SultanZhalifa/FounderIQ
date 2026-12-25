@@ -16,9 +16,7 @@ export const TOOL_LABELS: Record<ToolId, string> = {
   market: "Market Intelligence",
 };
 
-/* ------------------------------------------------------------------ */
 /*  Markdown serialization                                            */
-/* ------------------------------------------------------------------ */
 
 function bullets(items?: string[]): string {
   if (!items || items.length === 0) return "_None provided._";
@@ -183,9 +181,7 @@ export function reportToMarkdown(
   return parts.join("\n");
 }
 
-/* ------------------------------------------------------------------ */
 /*  Browser helpers (only called from client components)             */
-/* ------------------------------------------------------------------ */
 
 /** Make a safe, short filename slug from arbitrary text. */
 export function slugify(text: string): string {

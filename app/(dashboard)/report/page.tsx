@@ -98,7 +98,7 @@ export default function ReportPage() {
         <Textarea
           value={idea}
           onChange={(e) => setIdea(e.target.value)}
-          placeholder="Describe your startup idea — the problem, your target customer, the solution, and how you make money..."
+          placeholder="Describe your startup idea: the problem, your target customer, the solution, and how you make money..."
           rows={5}
           className="border-0 bg-transparent resize-none focus-visible:ring-0 text-sm leading-relaxed px-5 pt-5 pb-3 placeholder:text-muted-foreground/40"
         />
@@ -153,7 +153,7 @@ export default function ReportPage() {
         <EmptyState
           icon={reportIcon}
           title="Generate a complete report"
-          description="Enter your idea above and get a VC-grade validation, a full Business Model Canvas, an investor pitch, and market intelligence — all at once."
+          description="Enter your idea above and get a score, a Business Model Canvas, an investor pitch and a market analysis in one go."
         />
       )}
     </div>
