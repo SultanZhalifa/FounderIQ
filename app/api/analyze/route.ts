@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     );
   }
 
-  const body: unknown = await req.json();
+  const body: unknown = await req.json().catch(() => null);
   const parsed = analyzeRequestSchema.safeParse(body);
 
   if (!parsed.success) {

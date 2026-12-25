@@ -18,6 +18,9 @@ interface Bucket {
   resetAt: number;
 }
 
+/** Above this many clients, expired buckets are dropped so the map can't grow forever. */
+const MAX_BUCKETS = 5000;
+
 export function createRateLimiter(opts: { limit: number; windowMs: number }) {
   const buckets = new Map<string, Bucket>();
 
@@ -27,6 +30,9 @@ export function createRateLimiter(opts: { limit: number; windowMs: number }) {
       const bucket = buckets.get(key);
 
       if (!bucket || now >= bucket.resetAt) {
+        if (buckets.size >= MAX_BUCKETS) {
+          for (const [k, b] of buckets) if (now >= b.resetAt) buckets.delete(k);
+        }
         buckets.set(key, { count: 1, resetAt: now + opts.windowMs });
         return { allowed: true, remaining: opts.limit - 1, retryAfterSec: 0 };
       }

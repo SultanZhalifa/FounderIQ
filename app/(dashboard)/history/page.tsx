@@ -63,7 +63,7 @@ export default function HistoryPage() {
         <EmptyState
           icon={historyIcon}
           title="No saved analyses yet"
-          description="Run any tool and your results are saved here automatically — open them anytime to export or share."
+          description="Run any tool and your results are saved here automatically. Open them anytime to export or share."
         />
       )}
 

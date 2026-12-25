@@ -1,6 +1,4 @@
-/* ------------------------------------------------------------------ */
 /*  FounderIQ -- Core type definitions                                */
-/* ------------------------------------------------------------------ */
 
 /** The four analysis tools available in the platform. */
 export type ToolId = "validate" | "canvas" | "pitch" | "market";
@@ -13,9 +11,7 @@ export interface ToolMeta {
   href: string;
 }
 
-/* ------------------------------------------------------------------ */
 /*  AI Response Shapes                                                */
-/* ------------------------------------------------------------------ */
 
 export interface ValidateResult {
   score: number;
@@ -87,9 +83,7 @@ export interface AnalysisRecord {
   createdAt: number;
 }
 
-/* ------------------------------------------------------------------ */
 /*  API Request/Response                                              */
-/* ------------------------------------------------------------------ */
 
 export interface AnalyzeRequest {
   tool: ToolId;

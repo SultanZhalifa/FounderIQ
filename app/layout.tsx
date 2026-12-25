@@ -17,7 +17,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "https://founderiq.vercel.app"),
   title: {
-    default: "FounderIQ -- AI Co-Founder Platform",
+    default: "FounderIQ | Startup idea validator",
     template: "%s · FounderIQ",
   },
   applicationName: "FounderIQ",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     "startup tools",
   ],
   openGraph: {
-    title: "FounderIQ -- AI Co-Founder Platform",
+    title: "FounderIQ | Startup idea validator",
     description:
       "Validate startup ideas, generate business models, craft investor pitches, and analyze markets.",
     type: "website",
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "FounderIQ -- AI Co-Founder Platform",
+    title: "FounderIQ | Startup idea validator",
     description:
       "Validate startup ideas, generate business models, craft investor pitches, and analyze markets.",
   },

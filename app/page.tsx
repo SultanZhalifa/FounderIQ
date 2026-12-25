@@ -132,7 +132,7 @@ export default function LandingPage() {
 
           {/* Subtitle */}
           <p className="text-base md:text-lg text-muted-foreground max-w-md mx-auto mb-10 leading-relaxed">
-            Validate ideas, build business models, craft investor pitches, and analyze markets — all
+            Validate ideas, build business models, craft investor pitches, and analyze markets, all
             in one place.
           </p>
 
@@ -186,7 +186,7 @@ export default function LandingPage() {
           <span className="text-[9px] font-bold tracking-[1.5px] uppercase text-foreground/80 bg-foreground/10 rounded px-1.5 py-0.5">
             New
           </span>
-          Generate a Full Report — all four tools on one idea
+          Run all four tools on one idea
           <svg
             className="w-3.5 h-3.5"
             viewBox="0 0 24 24"
@@ -207,9 +207,9 @@ export default function LandingPage() {
       {/* Footer */}
       <footer className="flex items-center justify-center gap-4 px-6 py-6 text-[11px] text-muted-foreground/40">
         <span>FounderIQ</span>
-        <span>—</span>
+        <span aria-hidden="true">/</span>
         <a
-          href="https://github.com"
+          href="https://github.com/SultanZhalifa/FounderIQ"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 hover:text-muted-foreground transition-colors"
